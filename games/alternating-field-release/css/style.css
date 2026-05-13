@@ -48,12 +48,6 @@ p {
     letter-spacing: 0;
 }
 
-.lede {
-    max-width: 760px;
-    color: rgba(244, 251, 255, 0.86);
-    line-height: 1.55;
-}
-
 .readout {
     display: grid;
     gap: 6px;
@@ -133,8 +127,7 @@ h3 {
 }
 
 .ghost-button,
-.primary-button,
-.choice-button {
+.primary-button {
     font: inherit;
     font-weight: 700;
     cursor: pointer;
@@ -188,37 +181,6 @@ h3 {
 input[type="range"] {
     width: 100%;
     accent-color: var(--blue);
-}
-
-.choice-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-}
-
-.choice-button {
-    min-height: 64px;
-    border: 1px solid #d5e0e8;
-    border-radius: 8px;
-    color: #25384d;
-    background: #f7fafc;
-    line-height: 1.25;
-}
-
-.choice-button span {
-    color: var(--muted);
-    font-size: 12px;
-    font-weight: 650;
-}
-
-.choice-button.active {
-    border-color: var(--blue);
-    color: #ffffff;
-    background: var(--blue);
-}
-
-.choice-button.active span {
-    color: rgba(255, 255, 255, 0.84);
 }
 
 .button-row {
@@ -300,12 +262,6 @@ canvas {
 
 #graphCanvas {
     height: 360px;
-}
-
-footer {
-    padding: 0 6% 30px;
-    color: var(--muted);
-    font-size: 13px;
 }
 
 @media (max-width: 900px) {
