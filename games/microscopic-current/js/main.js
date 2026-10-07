@@ -130,7 +130,7 @@ function actualThermalSpeed() {
 }
 
 function formatThermalSpeed(speed) {
-  return `about ${(speed / 1e6).toFixed(2)} x 10^6 m/s`;
+  return `约 ${(speed / 1e6).toFixed(2)} × 10⁶ m/s`;
 }
 
 function visualSpeeds() {
@@ -160,14 +160,14 @@ function visualSpeeds() {
 function updateControls() {
   fieldValue.textContent = `${Math.round(state.field * 100)}%`;
   const multiplier = timeMultipliers[state.timeLevel];
-  timeValue.textContent = `x${multiplier}`;
-  timeScaleText.textContent = `Time x${multiplier}`;
+  timeValue.textContent = `×${multiplier}`;
+  timeScaleText.textContent = `时间 ×${multiplier}`;
   temperatureValue.textContent = `${state.temperatureK} K`;
 
   fieldToggle.classList.toggle("active", state.fieldOn);
   fieldToggle.setAttribute("aria-pressed", String(state.fieldOn));
-  fieldToggleText.textContent = state.fieldOn ? "Turn Field Off" : "Turn Field On";
-  fieldStatus.textContent = state.fieldOn ? "Field On" : "Field Off";
+  fieldToggleText.textContent = state.fieldOn ? "关闭电场" : "打开电场";
+  fieldStatus.textContent = state.fieldOn ? "电场开启" : "电场关闭";
   fieldStatus.classList.toggle("on", state.fieldOn);
 
   diagramModeButton.classList.toggle("active", state.mode === "diagram");
@@ -176,21 +176,21 @@ function updateControls() {
   const drift = actualDriftSpeed();
   driftMetric.textContent = `${(drift * 1000).toFixed(3)} mm/s`;
   thermalMetric.textContent = formatThermalSpeed(actualThermalSpeed());
-  currentMetric.textContent = state.fieldOn ? "Right; electrons drift left" : "No net current";
+  currentMetric.textContent = state.fieldOn ? "向右（电子向左漂移）" : "无净电流";
 
   if (state.mode === "diagram") {
-    stageTitle.textContent = "Diagram Mode";
-    stageSubtitle.textContent = "Electrons, atoms, and drift speed are exaggerated so directed drift and temperature-driven thermal motion are visible.";
-    scaleReadout.textContent = "Diagram: size and speed are exaggerated for teaching";
+    stageTitle.textContent = "示意模式";
+    stageSubtitle.textContent = "电子、原子大小和漂移速度都经过放大，便于看清定向漂移和随温度变化的热运动。";
+    scaleReadout.textContent = "示意：大小和速度为教学需要做了放大";
   } else {
     const ratio = Math.round(PHYSICS.atomRadiusM / PHYSICS.nucleusRadiusM);
-    stageTitle.textContent = "Real-Scale Mode";
-    stageSubtitle.textContent = "Copper-like radius and speed ratios are preserved: the nucleus is tiny, thermal motion is very fast, and drift is extremely slow.";
-    scaleReadout.textContent = `Real scale: atomic radius ${REAL_SCALE.atomRadius}; nuclear radius ${REAL_SCALE.nucleusRadius}; radius ratio about ${ratio.toLocaleString("en-US")}:1`;
+    stageTitle.textContent = "真实比例模式";
+    stageSubtitle.textContent = "按铜的真实半径比和速度比显示：原子核极小，热运动极快，漂移极慢。";
+    scaleReadout.textContent = `真实比例：原子半径 ${REAL_SCALE.atomRadius}；原子核半径 ${REAL_SCALE.nucleusRadius}；半径比约 ${ratio.toLocaleString("en-US")}:1`;
   }
   motionReadout.textContent = state.fieldOn
-    ? `Current state: random thermal motion at ${state.temperatureK} K plus a tiny directed electron drift`
-    : `Current state: random thermal motion at ${state.temperatureK} K; average velocity is about 0`;
+    ? `当前状态：${state.temperatureK} K 下的无规则热运动，叠加微小的电子定向漂移`
+    : `当前状态：${state.temperatureK} K 下的无规则热运动，平均速度约为 0`;
 }
 
 function scatterElectrons(dt) {
@@ -312,8 +312,8 @@ function drawField() {
     for (let y = b.top + 30; y < b.bottom; y += 58) {
       arrow(b.left + 16, y, b.left + 92 + state.field * 42, y, "#d2473b", y === b.top + 30 ? "E" : "");
     }
-    arrow(b.right - 190, b.bottom + 18, b.right - 64, b.bottom + 18, "#14936f", "Conventional current");
-    arrow(b.right - 64, b.bottom + 34, b.right - 190, b.bottom + 34, "#2576d6", "Electron drift");
+    arrow(b.right - 190, b.bottom + 18, b.right - 64, b.bottom + 18, "#14936f", "电流方向");
+    arrow(b.right - 64, b.bottom + 34, b.right - 190, b.bottom + 34, "#2576d6", "电子漂移");
   } else {
     ctx.fillStyle = "rgba(128, 135, 146, 0.05)";
     ctx.fillRect(b.left, b.top, b.right - b.left, b.bottom - b.top);
@@ -454,11 +454,11 @@ function drawActualMagnifier() {
   ctx.fillStyle = "#203247";
   ctx.font = "800 12px Inter, sans-serif";
   ctx.textAlign = "center";
-  ctx.fillText(`Atomic radius = ${REAL_SCALE.atomRadius}`, cx, panelY + 198);
+  ctx.fillText(`原子半径 = ${REAL_SCALE.atomRadius}`, cx, panelY + 198);
   ctx.fillStyle = "#647084";
   ctx.font = "700 11px Inter, sans-serif";
-  ctx.fillText(`Nuclear radius = ${REAL_SCALE.nucleusRadius}`, cx, panelY + 216);
-  ctx.fillText(`Radius ratio ~ ${REAL_SCALE.ratioLabel}`, cx, panelY + 234);
+  ctx.fillText(`原子核半径 = ${REAL_SCALE.nucleusRadius}`, cx, panelY + 216);
+  ctx.fillText(`半径比 ≈ ${REAL_SCALE.ratioLabel}`, cx, panelY + 234);
 
   ctx.textAlign = "left";
   ctx.fillStyle = "#c24a5a";
@@ -487,10 +487,10 @@ function drawDriftMeter() {
 
   ctx.fillStyle = "#647084";
   ctx.font = "700 12px Inter, sans-serif";
-  ctx.fillText("Drift / thermal speed", x + 12, y + 17);
+  ctx.fillText("漂移速率 / 热运动速率", x + 12, y + 17);
   ctx.fillStyle = "#17212f";
   ctx.font = "800 13px Inter, sans-serif";
-  const ratioText = state.fieldOn ? `about 1 : ${Math.round(1 / Math.max(ratio, 1e-12)).toLocaleString("en-US")}` : "0";
+  const ratioText = state.fieldOn ? `约 1 : ${Math.round(1 / Math.max(ratio, 1e-12)).toLocaleString("en-US")}` : "0";
   ctx.fillText(ratioText, x + 12, y + 34);
   ctx.restore();
 }
@@ -519,13 +519,13 @@ function drawRealScaleData() {
 
   ctx.fillStyle = "#17212f";
   ctx.font = "800 12px Inter, sans-serif";
-  ctx.fillText("Actual size data", x + 12, y + 20);
+  ctx.fillText("真实尺寸数据", x + 12, y + 20);
   ctx.fillStyle = "#4f6075";
   ctx.font = "700 11px Inter, sans-serif";
-  ctx.fillText(`Atomic radius: ${REAL_SCALE.atomRadius}`, x + 12, y + 42);
-  ctx.fillText(`Nuclear radius: ${REAL_SCALE.nucleusRadius}`, x + 12, y + 60);
-  ctx.fillText(`Nuclear diameter: ${REAL_SCALE.nucleusDiameter}`, x + 12, y + 78);
-  ctx.fillText(`Temperature: ${state.temperatureK} K`, x + 12, y + 96);
+  ctx.fillText(`原子半径：${REAL_SCALE.atomRadius}`, x + 12, y + 42);
+  ctx.fillText(`原子核半径：${REAL_SCALE.nucleusRadius}`, x + 12, y + 60);
+  ctx.fillText(`原子核直径：${REAL_SCALE.nucleusDiameter}`, x + 12, y + 78);
+  ctx.fillText(`温度：${state.temperatureK} K`, x + 12, y + 96);
   ctx.restore();
 }
 
@@ -534,12 +534,12 @@ function drawCaption() {
   ctx.save();
   ctx.fillStyle = "#223247";
   ctx.font = "800 15px Inter, sans-serif";
-  ctx.fillText(state.fieldOn ? "Field on: electrons drift slowly to the left overall" : "Field off: electrons have random thermal motion only", b.left, 30);
+  ctx.fillText(state.fieldOn ? "电场开启：电子整体缓慢向左漂移" : "电场关闭：电子只有无规则热运动", b.left, 30);
   ctx.fillStyle = "#65758a";
   ctx.font = "700 12px Inter, sans-serif";
   const text = state.mode === "real"
-    ? "Blue dots are electron position markers; electron size is not drawn to scale."
-    : "Electron and ion symbols are enlarged so direction relationships are visible.";
+    ? "蓝点只标记电子位置，电子大小未按比例画出。"
+    : "电子和离子符号经过放大，便于看清方向关系。";
   ctx.fillText(text, b.left, 48);
   ctx.restore();
 }
