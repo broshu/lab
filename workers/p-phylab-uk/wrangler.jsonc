@@ -12,10 +12,12 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "none",
     // 这些网址先经过 Worker：课件在 R2，目录要合并 R2 里的课件，上传页在 Worker 里
-    "run_worker_first": ["/ppt/*", "/manifest.json", "/upload", "/upload/*"]
+    "run_worker_first": ["/ppt/*", "/manifest.json", "/upload", "/upload/*", "/__hit", "/", "/*/", "/*.html"]
   },
   "r2_buckets": [{ "binding": "COURSEWARE", "bucket_name": "p-phylab-uk-courseware" }],
   "ai": { "binding": "AI" },
+  // 每次打开网页写一条访问记录到共享的 "visits" 数据集，stats.phylab.uk 读取
+  "analytics_engine_datasets": [{ "binding": "VISITS", "dataset": "visits" }],
   // 每天北京时间 03:17 下架满 14 天的课件、清掉回收站里满 30 天的文件
   "triggers": { "crons": ["17 19 * * *"] },
   "observability": { "enabled": true }

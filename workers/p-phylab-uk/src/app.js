@@ -9,6 +9,7 @@
 // 规则：同名文件替换旧版；上传满 14 天自动下架；下架、删除、被替换的旧版进回收站，30 天后彻底删除。
 
 import { uploadPage } from './upload-page.js';
+import { withCounter, hit } from './visit.js';
 
 export const KEEP_DAYS = 14;
 export const TRASH_DAYS = 30;
@@ -522,7 +523,9 @@ export default {
       }
       if (url.pathname === '/manifest.json') return await handleManifest(request, env);
       if (url.pathname.startsWith('/ppt/')) return await handlePpt(request, env, ctx, url);
-      return env.ASSETS.fetch(request);
+      if (url.pathname === '/__hit') return hit(request, env);
+      // 网页被打开时记一次访问（见 visit.js）；只处理 HTML，其他文件原样返回
+      return withCounter(request, await env.ASSETS.fetch(request));
     } catch (error) {
       if (error instanceof HttpError) return json({ error: error.message }, error.status);
       console.error(error);
