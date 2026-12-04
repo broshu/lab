@@ -2,6 +2,11 @@
   "_note": "p.phylab.uk/games/ 互动实验列表。实验本身在 phylab.uk 仓库的 labs/ 里，这里只列名字；/games/<slug>/ 会跳转到 https://phylab.uk/labs/<lab>/。排在前面的先显示。",
   "games": [
     {
+      "slug": "water-waves",
+      "name": "水波：干涉、多普勒效应、衍射与反射",
+      "lab": "water-waves"
+    },
+    {
       "slug": "spring-extension-lab",
       "name": "弹簧伸长实验台",
       "lab": "spring-extension-lab"
