@@ -12,7 +12,7 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "none",
     // 这些网址先经过 Worker：课件在 R2，目录要合并 R2 里的课件，上传页在 Worker 里
-    "run_worker_first": ["/ppt/*", "/manifest.json", "/upload", "/upload/*", "/__hit", "/", "/*/", "/*.html"]
+    "run_worker_first": ["/games/*", "/ppt/*", "/manifest.json", "/upload", "/upload/*", "/__hit", "/", "/*/", "/*.html"]
   },
   "r2_buckets": [{ "binding": "COURSEWARE", "bucket_name": "p-phylab-uk-courseware" }],
   "ai": { "binding": "AI" },

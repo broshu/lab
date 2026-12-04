@@ -169,20 +169,11 @@ function buildPpt(files) {
   return sortByTime(items);
 }
 
-function buildGames(files) {
-  const items = directDirectories(files, "games/")
-    .filter((directory) => files.includes(`${directory}index.html`))
-    .map((directory) => {
-      const folderName = directory.split("/").filter(Boolean).pop();
-      const indexPath = `${directory}index.html`;
-      return {
-        name: gameTitle(indexPath, folderName),
-        href: `/${directory}`,
-        updatedAt: latestCommitDate(indexPath) || latestCommitDate(directory)
-      };
-    });
-
-  return sortByTime(items);
+// 互动实验在 phylab.uk 仓库的 labs/ 里，这里不再存放；列表按 games.json 的顺序显示，
+// /games/<slug>/ 由 Worker 跳转到 https://phylab.uk/labs/<lab>/。
+function buildGames() {
+  const { games } = JSON.parse(readFileSync("games.json", "utf8"));
+  return games.map((game) => ({ name: game.name, href: `/games/${game.slug}/` }));
 }
 
 function moveTo(from, to) {
@@ -193,6 +184,7 @@ function moveTo(from, to) {
 // 课件、互动实验的列表页（library.html）复制到 /ppt/ 和 /games/；作业问答放到 /tutor/，作业答案放到 /answers/。
 function publishPages() {
   for (const section of manifest.sections) {
+    mkdirSync(join(siteDir, section.id), { recursive: true });
     copyFileSync(join(siteDir, "library.html"), join(siteDir, section.id, "index.html"));
   }
   rmSync(join(siteDir, "library.html"));
@@ -224,7 +216,7 @@ const manifest = {
       id: "games",
       title: "互动实验",
       type: "open",
-      items: buildGames(files)
+      items: buildGames()
     }
     // 「资料」栏目已停用，首页这个位置换成了作业问答系统（/tutor/）。
   ]

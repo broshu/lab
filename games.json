@@ -1,0 +1,155 @@
+{
+  "_note": "p.phylab.uk/games/ 互动实验列表。实验本身在 phylab.uk 仓库的 labs/ 里，这里只列名字；/games/<slug>/ 会跳转到 https://phylab.uk/labs/<lab>/。排在前面的先显示。",
+  "games": [
+    {
+      "slug": "spring-extension-lab",
+      "name": "弹簧伸长实验台",
+      "lab": "spring-extension-lab"
+    },
+    {
+      "slug": "dynamic-equilibrium",
+      "name": "动态平衡问题动画演示",
+      "lab": "cn/dynamic-equilibrium"
+    },
+    {
+      "slug": "parallelogram-rule-lab",
+      "name": "力的合成实验台",
+      "lab": "parallelogram-rule-lab"
+    },
+    {
+      "slug": "potential_3d_visualization",
+      "name": "电势：二维电场与三维电势面",
+      "lab": "electric-potential-3d"
+    },
+    {
+      "slug": "magnetic-focusing",
+      "name": "磁聚焦与磁发散",
+      "lab": "magnetic-focusing"
+    },
+    {
+      "slug": "magnetic-field-lab-3d",
+      "name": "磁场立体实验室",
+      "lab": "magnetic-field-lab-3d"
+    },
+    {
+      "slug": "mhd-generator",
+      "name": "磁流体发电机",
+      "lab": "mhd-generator"
+    },
+    {
+      "slug": "charged-particle-circular-motion",
+      "name": "带电粒子在磁场中的圆周运动",
+      "lab": "charged-particle-circular-motion"
+    },
+    {
+      "slug": "dynamic-circle",
+      "name": "动态圆",
+      "lab": "dynamic-circle"
+    },
+    {
+      "slug": "combined-fields",
+      "name": "复合场",
+      "lab": "combined-fields"
+    },
+    {
+      "slug": "cyclotron",
+      "name": "回旋加速器",
+      "lab": "cyclotron"
+    },
+    {
+      "slug": "velocity-selector",
+      "name": "速度选择器",
+      "lab": "velocity-selector"
+    },
+    {
+      "slug": "mass-spectrometer",
+      "name": "质谱仪",
+      "lab": "mass-spectrometer"
+    },
+    {
+      "slug": "hall-effect",
+      "name": "霍尔元件",
+      "lab": "hall-effect"
+    },
+    {
+      "slug": "force-composition",
+      "name": "力的合成与分解",
+      "lab": "force-composition"
+    },
+    {
+      "slug": "microscopic-current",
+      "name": "电流的微观解释",
+      "lab": "microscopic-current"
+    },
+    {
+      "slug": "movable-ramp",
+      "name": "滑块与可动曲面",
+      "lab": "movable-ramp"
+    },
+    {
+      "slug": "force-sudden-change",
+      "name": "力能否突变",
+      "lab": "force-sudden-change"
+    },
+    {
+      "slug": "collision-deformation",
+      "name": "碰撞中的形变",
+      "lab": "collision-deformation"
+    },
+    {
+      "slug": "balloon-vertical-throw",
+      "name": "气球落物",
+      "lab": "balloon-vertical-throw"
+    },
+    {
+      "slug": "vertical-throw-symmetry",
+      "name": "竖直上抛的对称性",
+      "lab": "vertical-throw-symmetry"
+    },
+    {
+      "slug": "reference-circle",
+      "name": "参考圆",
+      "lab": "reference-circle"
+    },
+    {
+      "slug": "phi-c-oscillation",
+      "name": "简谐运动的相位与偏移",
+      "lab": "shm-phase-offset"
+    },
+    {
+      "slug": "frame-sequencer",
+      "name": "频闪照片合成",
+      "lab": "frame-sequencer"
+    },
+    {
+      "slug": "meter-conversion",
+      "name": "电表改装实验台",
+      "lab": "meter-conversion"
+    },
+    {
+      "slug": "electric-field-lines",
+      "name": "电荷电场线演示",
+      "lab": "electric-field-lines"
+    },
+    {
+      "slug": "alternating-field-release",
+      "name": "交变电场中粒子的释放",
+      "lab": "alternating-field-release"
+    },
+    {
+      "slug": "plate-voltage-particle-stream",
+      "name": "交变电压下板间的带电粒子",
+      "lab": "particle-between-plates"
+    },
+    {
+      "slug": "oscilloscope-principle",
+      "name": "示波管原理",
+      "lab": "oscilloscope-principle"
+    },
+    {
+      "slug": "vernier-caliper",
+      "name": "游标卡尺读数",
+      "lab": "vernier-caliper"
+    }
+  ]
+}

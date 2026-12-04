@@ -1,5 +1,5 @@
 // 生成要发布的网站目录 _site（Cloudflare 构建时运行，见 workers/p-phylab-uk）。
-// 步骤和原来的 GitHub Pages 工作流一样：跑小游戏测试 → 生成作业答案 → 复制网页 → 整理网址。
+// 步骤：生成作业答案 → 复制网页 → 整理网址。互动实验在 phylab.uk 仓库，这里只有列表（games.json）。
 // 课件（pptx、pdf、网页课件）不在仓库里，存在 R2，由 Worker 直接提供。
 import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync } from "node:fs";
@@ -16,15 +16,6 @@ try {
   console.log("::warning::没能补全提交记录，列表顺序可能不准");
 }
 
-for (const game of readdirSync("games")) {
-  const testDir = join("games", game, "tests");
-  if (!existsSync(testDir)) continue;
-  for (const test of readdirSync(testDir).filter((f) => f.endsWith(".test.js"))) {
-    console.log(`== ${join(testDir, test)}`);
-    run("node", [join(testDir, test)]);
-  }
-}
-
 run("python3", ["tutor/build.py"]);
 
 rmSync("_site", { recursive: true, force: true });
@@ -32,7 +23,7 @@ mkdirSync("_site/tutor", { recursive: true });
 for (const file of ["index.html", "library.html", "site.css", "site.js", "icon.png"]) {
   cpSync(file, join("_site", file));
 }
-for (const dir of ["games", "vendor"]) {
+for (const dir of ["vendor"]) {
   if (existsSync(dir)) cpSync(dir, join("_site", dir), { recursive: true });
 }
 // ppt/ 里只发布课件共用的素材（如 ppt/videos/）；课件本身（pptx、pdf、网页课件）在 R2。

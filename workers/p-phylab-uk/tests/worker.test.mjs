@@ -230,3 +230,21 @@ test('别的网站不能调用上传接口', async () => {
   });
   assert.equal(r.status, 403);
 });
+
+test('互动实验跳转到 phylab.uk/labs/，列表页 /games/ 留在本站', async () => {
+  const env = makeEnv();
+  const go = async (path) => {
+    const res = await call(env, path, { redirect: 'manual' });
+    return [res.status, res.headers.get('Location')];
+  };
+  assert.deepEqual(await go('/games/cyclotron/'), [301, 'https://phylab.uk/labs/cyclotron/']);
+  assert.deepEqual(await go('/games/cyclotron'), [301, 'https://phylab.uk/labs/cyclotron/']);
+  assert.deepEqual(await go('/games/cyclotron/index.html'), [301, 'https://phylab.uk/labs/cyclotron/']);
+  assert.deepEqual(await go('/games/phi-c-oscillation/?x=1'), [301, 'https://phylab.uk/labs/shm-phase-offset/?x=1']);
+  assert.deepEqual(await go('/games/dynamic-equilibrium/'), [301, 'https://phylab.uk/labs/cn/dynamic-equilibrium/']);
+  assert.deepEqual(await go('/games/frame-sequencer/samples/spring.mp4'), [301, 'https://phylab.uk/labs/frame-sequencer/samples/spring.mp4']);
+  const [status] = await go('/games/');
+  assert.notEqual(status, 301);
+  const [unknown] = await go('/games/jet-roadster/');
+  assert.notEqual(unknown, 301);
+});

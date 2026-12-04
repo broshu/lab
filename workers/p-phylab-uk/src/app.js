@@ -10,6 +10,7 @@
 
 import { uploadPage } from './upload-page.js';
 import { withCounter, hit } from './visit.js';
+import gameList from '../../../games.json' with { type: 'json' };
 
 export const KEEP_DAYS = 14;
 export const TRASH_DAYS = 30;
@@ -499,6 +500,22 @@ async function handleManifest(request, env) {
   });
 }
 
+// ------------------------------------------------------------ 互动实验跳转
+
+// 互动实验放在 phylab.uk（英文版），这里只保留列表页 /games/。
+// /games/<slug>/...（包括旧链接里的子文件）→ https://phylab.uk/labs/<lab>/...
+const GAMES = new Map(gameList.games.map((g) => [g.slug, g.lab]));
+export const LABS_ORIGIN = 'https://phylab.uk';
+
+export function gameRedirect(url) {
+  const m = url.pathname.match(/^\/games\/([^/]+)(\/.*)?$/);
+  if (!m) return null;
+  const lab = GAMES.get(m[1]);
+  if (!lab) return null;
+  const rest = m[2] && m[2] !== '/index.html' ? m[2] : '/';
+  return `${LABS_ORIGIN}/labs/${lab}${rest}${url.search}`;
+}
+
 // ------------------------------------------------------------ 入口
 
 export default {
@@ -524,6 +541,8 @@ export default {
       if (url.pathname === '/manifest.json') return await handleManifest(request, env);
       if (url.pathname.startsWith('/ppt/')) return await handlePpt(request, env, ctx, url);
       if (url.pathname === '/__hit') return hit(request, env);
+      const game = gameRedirect(url);
+      if (game) return Response.redirect(game, 301);
       // 网页被打开时记一次访问（见 visit.js）；只处理 HTML，其他文件原样返回
       return withCounter(request, await env.ASSETS.fetch(request));
     } catch (error) {
