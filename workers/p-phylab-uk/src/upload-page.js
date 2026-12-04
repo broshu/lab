@@ -1,4 +1,4 @@
-// /upload/ 课件上传页。拖进文件 → 自动起英文网址 → 点“开始上传”。
+// /upload/ 课件上传页。拖进文件 → 自动起英文网址 → 自动上传，失败的可以点“重试”。
 // 大文件分成 10 MB 一段上传，每段失败自动重试。
 
 export function uploadPage() {
@@ -56,7 +56,7 @@ export function uploadPage() {
     <section class="panel">
       <div class="panel-head">
         <h2>新课件</h2>
-        <button class="primary" id="start" disabled>开始上传</button>
+        <span class="note">拖进来就自动上传</span>
       </div>
       <div id="drop">把课件拖到这里，或点这里选择文件<br><span class="note">pptx、pdf、网页课件（html）、视频都可以；和已有课件同名会替换旧版，网址不变</span></div>
       <input type="file" id="picker" multiple hidden accept=".pptx,.ppt,.ppsx,.pdf,.html,.htm,.mp4,.m4v,.mov,.webm">
@@ -220,7 +220,7 @@ async function compressHtml(file, onProgress) {
 
 function addFiles(files) {
   for (const file of files) {
-    const job = { file, slug: "", status: "正在起英文网址…", done: false, failed: false, sent: 0 };
+    const job = { file, slug: "", status: "正在起英文网址…", done: false, failed: false, started: false, sent: 0 };
     job.input = el("input", { value: "", placeholder: "english-link-name" });
     job.input.addEventListener("input", () => { job.slug = job.input.value; });
     job.bar = el("div");
@@ -233,7 +233,7 @@ function addFiles(files) {
       el("td", { class: "right" }, job.state));
     $("#queue").append(job.row);
     queue.push(job);
-    post("suggest", { fileName: file.name }).then((data) => {
+    job.ready = post("suggest", { fileName: file.name }).then((data) => {
       job.slug = data.slug;
       job.input.value = data.slug;
       if (data.replaces) {
@@ -245,7 +245,7 @@ function addFiles(files) {
     }).catch(() => setState(job, "等待上传"));
   }
   $("#queue-wrap").hidden = queue.length === 0;
-  $("#start").disabled = busy || !queue.some((j) => !j.done);
+  runQueue();
 }
 
 function setState(job, text, cls = "note") {
@@ -273,7 +273,6 @@ async function upload(job) {
     if (file.size < before) job.note.textContent = sizeText(before) + " → " + sizeText(file.size);
   }
   setState(job, "上传中…");
-  job.input.readOnly = true;
   const started = await post("start", { fileName: file.name, size: file.size });
   job.id = started.id;
   job.uploadId = started.uploadId;
@@ -297,26 +296,42 @@ async function upload(job) {
     post("abort", { id: job.id, uploadId: job.uploadId }).catch(() => {});
     throw error;
   }
+  job.input.readOnly = true;
   const result = await post("finish", { id: job.id, uploadId: job.uploadId, parts, fileName: file.name, size: file.size, slug: job.slug });
   job.done = true;
   setState(job, result.replaced ? "已替换旧版" : "已上线", "ok");
 }
 
-$("#start").addEventListener("click", async () => {
+// 拖进来就排队上传，一次传一个；网址到最后一步才提交，上传中还能改
+async function runQueue() {
+  if (busy) return;
   busy = true;
-  $("#start").disabled = true;
-  for (const job of queue.filter((j) => !j.done)) {
+  for (;;) {
+    const job = queue.find((j) => !j.done && !j.failed && !j.started);
+    if (!job) break;
+    job.started = true;
     try {
+      await job.ready;
       await upload(job);
     } catch (error) {
+      job.failed = true;
       job.input.readOnly = false;
       setState(job, error.message || "上传失败", "bad");
+      job.state.after(el("button", { style: "margin-left: 8px", onclick: (e) => retry(job, e.currentTarget) }, "重试"));
     }
   }
   busy = false;
-  $("#start").disabled = !queue.some((j) => !j.done);
   refresh();
-});
+}
+
+function retry(job, button) {
+  button.remove();
+  job.failed = false;
+  job.started = false;
+  job.bar.style.width = "0";
+  setState(job, "等待上传");
+  runQueue();
+}
 
 const drop = $("#drop");
 drop.addEventListener("click", () => $("#picker").click());
